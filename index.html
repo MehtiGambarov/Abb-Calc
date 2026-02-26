@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <link rel="stylesheet" href="src/output.css">
+  <title>ABB calculator</title>
+  <style>
+    button.active { background: #111827; color: #fff; }
+  </style>
+</head>
+<body class="bg-gray-100 min-h-screen">
+
+  <div class="max-w-5xl mx-auto px-6 py-16">
+
+    <h1 class="text-center text-4xl font-semibold text-gray-900 mb-10">İndi hesablayın</h1>
+
+    
+    <div class="flex justify-center gap-2 flex-wrap mb-12">
+      <button onclick="showTab('kredit')" id="btn-kredit" class="px-6 py-2 rounded-full font-medium bg-gray-900 text-white transition-all">Kredit</button>
+      <button onclick="showTab('depozit')" id="btn-depozit" class="px-6 py-2 rounded-full font-medium text-gray-500 hover:bg-gray-900 hover:text-white transition-all">Depozit</button>
+      <button onclick="showTab('avto')" id="btn-avto" class="px-6 py-2 rounded-full font-medium text-gray-500 hover:bg-gray-900 hover:text-white transition-all">Avtomobil krediti</button>
+      <button onclick="showTab('ipoteka')" id="btn-ipoteka" class="px-6 py-2 rounded-full font-medium text-gray-500 hover:bg-gray-900 hover:text-white transition-all">İpoteka</button>
+    </div>
+
+    <!-- KREDİT -->
+    <div id="tab-kredit">
+      <div class="flex flex-col lg:flex-row items-start justify-center gap-10">
+        <div class="flex flex-col gap-8 w-full max-w-md">
+          
+          <div class="flex flex-col gap-3">
+            <div class="flex justify-between items-center">
+              <label class="text-gray-500 text-sm">Məbləğ</label>
+              <span class="text-gray-900 font-semibold text-lg" id="kr-lbl-amount">10 000 ₼</span>
+            </div>
+            <input type="range" min="300" max="50000" value="10000" step="100" oninput="calcKredit()" id="kr-amount"
+              class="w-full h-1 rounded-full bg-gray-200 accent-blue-600 cursor-pointer">
+            <div class="flex justify-between text-xs text-gray-400">
+              <span>300 ₼</span><span>50 000 ₼</span>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-3">
+            <div class="flex justify-between items-center">
+              <label class="text-gray-500 text-sm">Müddət</label>
+              <span class="text-gray-900 font-semibold text-lg" id="kr-lbl-term">12 ay</span>
+            </div>
+            <input type="range" min="3" max="60" value="12" step="3" oninput="calcKredit()" id="kr-term"
+              class="w-full h-1 rounded-full bg-gray-200 accent-blue-600 cursor-pointer">
+            <div class="flex justify-between text-xs text-gray-400">
+              <span>3 ay</span><span>60 ay</span>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-3">
+            <div class="flex justify-between items-center">
+              <label class="text-gray-500 text-sm">Faiz dərəcəsi</label>
+              <span class="text-gray-900 font-semibold text-lg" id="kr-lbl-rate">12%</span>
+            </div>
+            <input type="range" min="10.9" max="37.7" value="12" step="0.1" oninput="calcKredit()" id="kr-rate"
+              class="w-full h-1 rounded-full bg-gray-200 accent-blue-600 cursor-pointer">
+            <div class="flex justify-between text-xs text-gray-400">
+              <span>10.9%</span><span>37.7%</span>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="w-full max-w-sm">
+          <div class="bg-blue-600 rounded-2xl p-8 flex flex-col gap-6 text-white shadow-xl">
+            <div class="flex flex-col gap-1">
+              <span class="text-sm opacity-80">Aylıq kredit ödənişi</span>
+              <span class="text-5xl font-semibold" id="kr-res-monthly">—</span>
+            </div>
+            <div class="border-t border-white/20 pt-4 grid grid-cols-2 gap-4">
+              <div>
+                <p class="text-xs opacity-70 mb-1">Kredit məbləği</p>
+                <p class="text-xl font-semibold" id="kr-res-principal">—</p>
+              </div>
+              <div>
+                <p class="text-xs opacity-70 mb-1">İllik faiz dərəcəsi</p>
+                <p class="text-xl font-semibold" id="kr-res-rate">—</p>
+              </div>
+              <div>
+                <p class="text-xs opacity-70 mb-1">Ümumi məbləğ</p>
+                <p class="text-xl font-semibold" id="kr-res-total">—</p>
+              </div>
+              <div>
+                <p class="text-xs opacity-70 mb-1">Ümumi faiz</p>
+                <p class="text-xl font-semibold" id="kr-res-interest">—</p>
+              </div>
+            </div>
+            <a href="#" class="block text-center bg-white text-gray-900 font-semibold py-3 rounded-xl hover:bg-gray-100 transition-colors">Davam et</a>
+          </div>
+          <p class="text-center text-xs text-gray-400 mt-3">İlkin hesablama</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- DEPOZİT -->
+    <div id="tab-depozit" class="hidden">
+      <div class="flex flex-col lg:flex-row items-start justify-center gap-10">
+        <div class="flex flex-col gap-8 w-full max-w-md">
+
+          <div class="flex gap-2">
+            <button onclick="setDepPeriod('monthly')" id="dep-btn-monthly" class="active px-5 py-2 rounded-full border border-gray-300 text-sm font-medium text-gray-600 hover:bg-gray-900 hover:text-white transition-all">Hər ay</button>
+            <button onclick="setDepPeriod('yearly')" id="dep-btn-yearly" class="px-5 py-2 rounded-full border border-gray-300 text-sm font-medium text-gray-600 hover:bg-gray-900 hover:text-white transition-all">Hər il</button>
+          </div>
+
+          <div class="flex gap-2">
+            <button onclick="setDepCurrency('AZN')" id="dep-btn-AZN" class="active px-5 py-2 rounded-full border border-gray-300 text-sm font-medium text-gray-600 hover:bg-gray-900 hover:text-white transition-all">AZN</button>
+            <button onclick="setDepCurrency('USD')" id="dep-btn-USD" class="px-5 py-2 rounded-full border border-gray-300 text-sm font-medium text-gray-600 hover:bg-gray-900 hover:text-white transition-all">USD</button>
+          </div>
+
+          <div class="flex flex-col gap-3">
+            <div class="flex justify-between items-center">
+              <label class="text-gray-500 text-sm">Məbləğ</label>
+              <span class="text-gray-900 font-semibold text-lg" id="dep-lbl-amount">10 000 ₼</span>
+            </div>
+            <input type="range" min="300" max="3000000" value="10000" step="100" oninput="calcDepozit()" id="dep-amount"
+              class="w-full h-1 rounded-full bg-gray-200 accent-blue-600 cursor-pointer">
+            <div class="flex justify-between text-xs text-gray-400">
+              <span id="dep-min">300 ₼</span><span id="dep-max">3 000 000 ₼</span>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-3">
+            <label class="text-gray-500 text-sm">Müddət (ay)</label>
+            <div class="flex gap-2 flex-wrap">
+              <button onclick="setDepTerm(3)" id="dep-term-3" class="active w-12 h-12 rounded-full border border-gray-300 text-sm font-medium text-gray-600 hover:bg-gray-900 hover:text-white transition-all">3</button>
+              <button onclick="setDepTerm(6)" id="dep-term-6" class="w-12 h-12 rounded-full border border-gray-300 text-sm font-medium text-gray-600 hover:bg-gray-900 hover:text-white transition-all">6</button>
+              <button onclick="setDepTerm(12)" id="dep-term-12" class="w-12 h-12 rounded-full border border-gray-300 text-sm font-medium text-gray-600 hover:bg-gray-900 hover:text-white transition-all">12</button>
+              <button onclick="setDepTerm(18)" id="dep-term-18" class="w-12 h-12 rounded-full border border-gray-300 text-sm font-medium text-gray-600 hover:bg-gray-900 hover:text-white transition-all">18</button>
+              <button onclick="setDepTerm(24)" id="dep-term-24" class="w-12 h-12 rounded-full border border-gray-300 text-sm font-medium text-gray-600 hover:bg-gray-900 hover:text-white transition-all">24</button>
+              <button onclick="setDepTerm(36)" id="dep-term-36" class="w-12 h-12 rounded-full border border-gray-300 text-sm font-medium text-gray-600 hover:bg-gray-900 hover:text-white transition-all">36</button>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="w-full max-w-sm">
+          <div class="bg-blue-600 rounded-2xl p-8 flex flex-col gap-6 text-white shadow-xl">
+            <div class="flex flex-col gap-1">
+              <span class="text-sm opacity-80">Ümumi qazanc</span>
+              <span class="text-5xl font-semibold" id="dep-res-total">—</span>
+            </div>
+            <div class="border-t border-white/20 pt-4 grid grid-cols-2 gap-4">
+              <div>
+                <p class="text-xs opacity-70 mb-1">Hər ay ödənilən faiz</p>
+                <p class="text-xl font-semibold" id="dep-res-monthly">—</p>
+              </div>
+              <div>
+                <p class="text-xs opacity-70 mb-1">Faiz dərəcəsi</p>
+                <p class="text-xl font-semibold" id="dep-res-rate">—</p>
+              </div>
+            </div>
+            <a href="#" class="block text-center bg-white text-gray-900 font-semibold py-3 rounded-xl hover:bg-gray-100 transition-colors">Davam et</a>
+          </div>
+          <p class="text-center text-xs text-gray-400 mt-3">İlkin hesablama</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- AVTO -->
+    <div id="tab-avto" class="hidden">
+      <div class="flex flex-col lg:flex-row items-start justify-center gap-10">
+        <div class="flex flex-col gap-8 w-full max-w-md">
+
+          <div class="flex gap-2">
+            <button onclick="setCarType('Elektrik')" id="avto-btn-Elektrik" class="active px-5 py-2 rounded-full border border-gray-300 text-sm font-medium text-gray-600 hover:bg-gray-900 hover:text-white transition-all">Elektrik</button>
+            <button onclick="setCarType('Hibrid')" id="avto-btn-Hibrid" class="px-5 py-2 rounded-full border border-gray-300 text-sm font-medium text-gray-600 hover:bg-gray-900 hover:text-white transition-all">Hibrid</button>
+            <button onclick="setCarType('Diger')" id="avto-btn-Diger" class="px-5 py-2 rounded-full border border-gray-300 text-sm font-medium text-gray-600 hover:bg-gray-900 hover:text-white transition-all">Digər</button>
+          </div>
+
+          <div class="flex flex-col gap-3">
+            <div class="flex justify-between items-center">
+              <label class="text-gray-500 text-sm">Avtomobilin qiyməti</label>
+              <span class="text-gray-900 font-semibold text-lg" id="avto-lbl-price">50 000 ₼</span>
+            </div>
+            <input type="range" min="300" max="500000" value="50000" step="500" oninput="calcAvto()" id="avto-price"
+              class="w-full h-1 rounded-full bg-gray-200 accent-blue-600 cursor-pointer">
+            <div class="flex justify-between text-xs text-gray-400">
+              <span>300 ₼</span><span>500 000 ₼</span>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-3">
+            <div class="flex justify-between items-center">
+              <label class="text-gray-500 text-sm">İlkin ödəniş faizi</label>
+              <span class="text-gray-900 font-semibold text-lg" id="avto-lbl-down">20 %</span>
+            </div>
+            <input type="range" min="10" max="90" value="20" step="5" oninput="calcAvto()" id="avto-down"
+              class="w-full h-1 rounded-full bg-gray-200 accent-blue-600 cursor-pointer">
+            <div class="flex justify-between text-xs text-gray-400">
+              <span>10 %</span><span>90 %</span>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-3">
+            <div class="flex justify-between items-center">
+              <label class="text-gray-500 text-sm">Kredit müddəti</label>
+              <span class="text-gray-900 font-semibold text-lg" id="avto-lbl-term">24 ay</span>
+            </div>
+            <input type="range" min="3" max="60" value="24" step="3" oninput="calcAvto()" id="avto-term"
+              class="w-full h-1 rounded-full bg-gray-200 accent-blue-600 cursor-pointer">
+            <div class="flex justify-between text-xs text-gray-400">
+              <span>3 ay</span><span>60 ay</span>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="w-full max-w-sm">
+          <div class="bg-blue-600 rounded-2xl p-8 flex flex-col gap-6 text-white shadow-xl">
+            <div class="flex flex-col gap-1">
+              <span class="text-sm opacity-80">Aylıq kredit ödənişi</span>
+              <span class="text-5xl font-semibold" id="avto-res-monthly">—</span>
+            </div>
+            <div class="border-t border-white/20 pt-4 grid grid-cols-2 gap-4">
+              <div>
+                <p class="text-xs opacity-70 mb-1">Kredit məbləği</p>
+                <p class="text-xl font-semibold" id="avto-res-loan">—</p>
+              </div>
+              <div>
+                <p class="text-xs opacity-70 mb-1">İllik faiz dərəcəsi</p>
+                <p class="text-xl font-semibold" id="avto-res-rate">—</p>
+              </div>
+              <div>
+                <p class="text-xs opacity-70 mb-1">Komissiya (0.5%, min 20 AZN)</p>
+                <p class="text-xl font-semibold" id="avto-res-comm">—</p>
+              </div>
+              <div>
+                <p class="text-xs opacity-70 mb-1">Ümumi ödəniş</p>
+                <p class="text-xl font-semibold" id="avto-res-total">—</p>
+              </div>
+            </div>
+            <a href="#" class="block text-center bg-white text-gray-900 font-semibold py-3 rounded-xl hover:bg-gray-100 transition-colors">Davam et</a>
+          </div>
+          <p class="text-center text-xs text-gray-400 mt-3">İlkin hesablama</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- İPOTEKA -->
+    <div id="tab-ipoteka" class="hidden">
+      <div class="flex flex-col lg:flex-row items-start justify-center gap-10">
+        <div class="flex flex-col gap-8 w-full max-w-md">
+
+          <div class="flex flex-col gap-3">
+            <div class="flex justify-between items-center">
+              <label class="text-gray-500 text-sm">Kredit məbləği</label>
+              <span class="text-gray-900 font-semibold text-lg" id="ip-lbl-amount">100 000 ₼</span>
+            </div>
+            <input type="range" min="1" max="500000" value="100000" step="1000" oninput="calcIpoteka()" id="ip-amount"
+              class="w-full h-1 rounded-full bg-gray-200 accent-blue-600 cursor-pointer">
+            <div class="flex justify-between text-xs text-gray-400">
+              <span>1 ₼</span><span>500 000 ₼</span>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-3">
+            <div class="flex justify-between items-center">
+              <label class="text-gray-500 text-sm">Müddət</label>
+              <span class="text-gray-900 font-semibold text-lg" id="ip-lbl-term">12 il</span>
+            </div>
+            <input type="range" min="1" max="25" value="12" step="1" oninput="calcIpoteka()" id="ip-term"
+              class="w-full h-1 rounded-full bg-gray-200 accent-blue-600 cursor-pointer">
+            <div class="flex justify-between text-xs text-gray-400">
+              <span>1 il</span><span>25 il</span>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-3">
+            <label class="text-gray-500 text-sm">İllik faiz dərəcəsi</label>
+            <div class="flex gap-2 flex-wrap">
+              <button onclick="setIpotRate(4)" id="ip-rate-4" class="px-4 py-2 rounded-full border border-gray-300 text-sm font-medium text-gray-600 hover:bg-gray-900 hover:text-white transition-all">4%</button>
+              <button onclick="setIpotRate(7)" id="ip-rate-7" class="px-4 py-2 rounded-full border border-gray-300 text-sm font-medium text-gray-600 hover:bg-gray-900 hover:text-white transition-all">7%</button>
+              <button onclick="setIpotRate(8)" id="ip-rate-8" class="px-4 py-2 rounded-full border border-gray-300 text-sm font-medium text-gray-600 hover:bg-gray-900 hover:text-white transition-all">8%</button>
+              <button onclick="setIpotRate(11)" id="ip-rate-11" class="px-4 py-2 rounded-full border border-gray-300 text-sm font-medium text-gray-600 hover:bg-gray-900 hover:text-white transition-all">11%</button>
+              <button onclick="setIpotRate(12)" id="ip-rate-12" class="active px-4 py-2 rounded-full border border-gray-300 text-sm font-medium text-gray-600 hover:bg-gray-900 hover:text-white transition-all">12%</button>
+              <button onclick="setIpotRate(13)" id="ip-rate-13" class="px-4 py-2 rounded-full border border-gray-300 text-sm font-medium text-gray-600 hover:bg-gray-900 hover:text-white transition-all">13%</button>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="w-full max-w-sm">
+          <div class="bg-blue-600 rounded-2xl p-8 flex flex-col gap-6 text-white shadow-xl">
+            <div class="flex flex-col gap-1">
+              <span class="text-sm opacity-80">Aylıq kredit ödənişi</span>
+              <span class="text-5xl font-semibold" id="ip-res-monthly">—</span>
+            </div>
+            <div class="border-t border-white/20 pt-4 grid grid-cols-2 gap-4">
+              <div>
+                <p class="text-xs opacity-70 mb-1">Kredit məbləği</p>
+                <p class="text-xl font-semibold" id="ip-res-loan">—</p>
+              </div>
+              <div>
+                <p class="text-xs opacity-70 mb-1">İllik faiz dərəcəsi</p>
+                <p class="text-xl font-semibold" id="ip-res-rate">—</p>
+              </div>
+            </div>
+            <a href="#" class="block text-center bg-white text-gray-900 font-semibold py-3 rounded-xl hover:bg-gray-100 transition-colors">Davam et</a>
+          </div>
+          <p class="text-center text-xs text-gray-400 mt-3">İlkin hesablama</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
